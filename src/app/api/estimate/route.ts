@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = runEstimation(validation.data);
+  const result = runEstimation(validation.data, new Date().toISOString());
 
   return Response.json(
     {

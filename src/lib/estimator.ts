@@ -940,9 +940,12 @@ export function optimizeMixedFleet(
 }
 
 /**
- * Full end-to-end CloudWise estimation pipeline.
+ * Full end-to-end CloudWise estimation pipeline (pure and deterministic when generatedAt is supplied).
  */
-export function runEstimation(input: ScenarioInput): EstimationResult {
+export function runEstimation(
+  input: ScenarioInput,
+  generatedAt?: string
+): EstimationResult {
   const elasticity = simulateElasticity(input);
   const costComparison = compareMonthlyCosts(input, elasticity);
   const recommendation = recommendArchitecture(
@@ -954,7 +957,7 @@ export function runEstimation(input: ScenarioInput): EstimationResult {
   const mixedFleet = optimizeMixedFleet(input, elasticity, costComparison);
 
   return {
-    generatedAt: new Date().toISOString(),
+    generatedAt: generatedAt ?? "",
     recommendation,
     costComparison,
     elasticity,

@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Responsive table wrapper (sticky headers + container-query card stack on narrow widths) */
+.cw-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.cw-cost-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cw-cost-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.cw-cost-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #ffffff;
+}
+
+.cw-cost-table tbody tr.bg-emerald-50\/60 th {
+  background: #f0fdf4;
+}
+
+@container (width < 520px) {
+  .cw-cost-table,
+  .cw-cost-table thead,
+  .cw-cost-table tbody,
+  .cw-cost-table tr,
+  .cw-cost-table th,
+  .cw-cost-table td {
+    display: block;
+  }
+
+  .cw-cost-table thead {
+    display: none;
+  }
+
+  .cw-cost-table tr {
+    border-block-end: 1px solid #e2e8f0;
+    padding-block: 0.5rem;
+  }
+
+  .cw-cost-table tbody th {
+    position: static;
+    background: transparent !important;
+    padding-block-end: 0.25rem;
+  }
+
+  .cw-cost-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.25rem;
+    text-align: right;
+  }
+
+  .cw-cost-table tbody td:nth-child(2)::before {
+    content: "Compute";
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .cw-cost-table tbody td:nth-child(3)::before {
+    content: "Storage";
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .cw-cost-table tbody td:nth-child(4)::before {
+    content: "Transfer";
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .cw-cost-table tbody td:nth-child(5)::before {
+    content: "30-Day Total";
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+}
+
+/* Clean Print / PDF export */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .cw-table-wrapper {
+    overflow: visible !important;
+  }
 }

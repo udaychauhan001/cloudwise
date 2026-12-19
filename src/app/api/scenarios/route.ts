@@ -72,7 +72,7 @@ export async function POST(request: Request) {
 
   const input = validation.data;
   const title = input.title ?? buildDefaultScenarioTitle(input);
-  const result = runEstimation(input);
+  const result = runEstimation(input, new Date().toISOString());
   const id = generateScenarioId();
 
   try {
