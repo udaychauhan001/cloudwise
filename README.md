@@ -153,7 +153,7 @@ No `.env.example` file is currently committed in the repository. Create a local 
 - **Live Demo:** https://cloudwise-ochre.vercel.app
 - **Health Check:** https://cloudwise-ochre.vercel.app/health
 - **GitHub Repository:** https://github.com/udaychauhan001/cloudwise
-- **Demo Video:** https://drive.google.com/file/d/161f-yrFriBvgajXJZQfp88slKkk4pyU1/view?usp=sharing
+- **Demo Video:** https://drive.google.com/file/d/1aUc7-i0rN_pLHA4RBD9Az6jY7cDWDn1z/view?usp=sharing
 
 ---
 
