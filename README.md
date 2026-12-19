@@ -35,7 +35,7 @@ All ABES Cloud Hackathon 2026 (Problem 2) pricing, capacity, and autoscaling con
 
 ## 3. Technical Architecture
 
-Architecture diagram reference: `docs/architecture.png` *(add exported diagram PNG to `docs/architecture.png` before final submission)*.
+Architecture diagram reference: `docs/architecture.png`.
 
 | Layer | Technology | Where It Runs | Service Model | Why This Model |
 | --- | --- | --- | --- | --- |
@@ -150,10 +150,10 @@ No `.env.example` file is currently committed in the repository. Create a local 
 
 ## 7. Important Links
 
-- **Live Demo:** `https://<your-vercel-domain>.vercel.app` *(replace after deployment)*
-- **Health Check:** `https://<your-vercel-domain>.vercel.app/health` *(replace after deployment)*
+- **Live Demo:** https://cloudwise-ochre.vercel.app
+- **Health Check:** https://cloudwise-ochre.vercel.app/health
 - **GitHub Repository:** https://github.com/udaychauhan001/cloudwise
-- **Demo Video:** `https://<your-demo-video-link>` *(replace after recording)*
+- **Demo Video:** https://drive.google.com/file/d/161f-yrFriBvgajXJZQfp88slKkk4pyU1/view?usp=sharing
 
 ---
 
